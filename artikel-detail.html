@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Artikel | Lamaraja</title>
+<meta name="description" id="pageDesc" content="Artikel tips karier dari Lamaraja.">
+<meta name="robots" content="index, follow">
+
+<link rel="icon" type="image/png" href="assets/logo.png">
+
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+
+<style>
+  :root{
+    --navy-deep:#0A1A3D;
+    --navy:#152C5E;
+    --navy-mid:#1E3A8A;
+    --blue-vivid:#2E5BFF;
+    --blue-vivid-dark:#1E45E0;
+    --blue-light:#7AA2FF;
+    --blue-pale:#C9D7FF;
+    --sky-soft:#EEF3FF;
+    --bg:#F4F7FE;
+    --line:#E2E8F4;
+    --ink:#0A1A3D;
+    --ink-soft:#4B5675;
+    --ink-mute:#7A86A3;
+    --white:#FFFFFF;
+    --shadow-sm:0 6px 20px -8px rgba(10,26,61,.12);
+    --shadow-md:0 18px 40px -16px rgba(10,26,61,.18);
+    --shadow-lg:0 30px 60px -22px rgba(10,26,61,.28);
+    --radius-xl:28px;
+    --radius-lg:20px;
+    --radius-md:14px;
+    --maxw:1200px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:auto;}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:'Satoshi',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-weight:500;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background:var(--bg);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Clash Display',sans-serif;
+    margin:0;
+    color:var(--ink);
+    font-weight:600;
+    letter-spacing:-.01em;
+    line-height:1.15;
+  }
+  p{margin:0;}
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;margin:0;padding:0;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  :focus-visible{outline:2.5px solid var(--blue-vivid);outline-offset:3px;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:'Satoshi',sans-serif;font-weight:700;font-size:13px;letter-spacing:.01em;
+    color:var(--navy);background:var(--sky-soft);padding:7px 14px;border-radius:100px;
+  }
+
+  /* ===== HEADER (sama persis dengan index.html) ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(14px) saturate(1.4);
+    -webkit-backdrop-filter:blur(14px) saturate(1.4);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  header.scrolled{border-color:var(--line);box-shadow:0 4px 18px -10px rgba(10,26,61,.1);}
+  .nav{position:relative;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:var(--maxw);margin:0 auto;gap:24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Clash Display',sans-serif;font-weight:700;font-size:20px;color:var(--ink);}
+  .logo img{height:42px;width:auto;display:block;}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{font-size:15px;font-weight:700;color:var(--ink-soft);transition:color .2s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a.active{color:var(--blue-vivid);font-weight:800;}
+  .nav-right{display:flex;align-items:center;gap:10px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:700;font-size:15px;border-radius:100px;border:none;
+    padding:13px 24px;transition:transform .18s, box-shadow .18s, background .18s, color .18s, border-color .18s;
+    white-space:nowrap;font-family:'Satoshi',sans-serif;cursor:pointer;
+  }
+  .btn-primary{background:var(--blue-vivid);color:#fff;box-shadow:0 8px 20px -8px rgba(46,91,255,.55);}
+  .btn-primary:hover{background:var(--blue-vivid-dark);transform:translateY(-1px);}
+  .btn-sm{padding:10px 18px;font-size:14px;}
+  .nav-toggle{display:none;background:none;padding:6px;}
+  .nav-toggle svg{width:22px;height:22px;color:var(--ink);}
+  .nav-links-cta{display:none;}
+  .nav-links a.nav-links-cta{color:#fff;}
+
+  @media (min-width:981px){
+    .nav{display:flex;align-items:center;gap:0;}
+    .logo{margin-right:auto;flex-shrink:0;}
+    .nav-links{display:flex;align-items:center;gap:40px;margin-left:0;}
+    .nav-right{display:flex;align-items:center;margin-left:32px;}
+  }
+
+  /* ===== BREADCRUMB ===== */
+  .breadcrumb{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+    font-size:13px;font-weight:600;color:var(--ink-mute);
+    padding:22px 0 0;
+  }
+  .breadcrumb a{color:var(--ink-mute);transition:color .2s;}
+  .breadcrumb a:hover{color:var(--blue-vivid);}
+  .breadcrumb .sep{color:var(--ink-mute);opacity:.5;}
+  .breadcrumb .current{color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px;}
+
+  /* ===== PAGE LAYOUT (konten kiri + sidebar kanan) ===== */
+  .page-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 340px;
+    gap:40px;
+    align-items:start;
+    padding-bottom:64px;
+  }
+
+  /* ===== ARTICLE HERO ===== */
+  .article-hero{padding:14px 0 28px;}
+  .article-cat{display:inline-flex;font-size:12px;font-weight:700;color:var(--navy);background:var(--sky-soft);padding:6px 14px;border-radius:100px;margin-bottom:16px;}
+  .article-hero h1{font-size:clamp(24px,3.6vw,36px);}
+  .article-meta-row{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    margin-top:18px;padding-bottom:20px;border-bottom:1px solid var(--line);
+  }
+  .article-meta-left{display:flex;gap:14px;flex-wrap:wrap;color:var(--ink-mute);font-size:13.5px;align-items:center;}
+  .article-meta-left span:not(:last-child)::after{content:"•";margin-left:14px;color:var(--line);}
+
+  .share-row{display:flex;gap:8px;align-items:center;}
+  .share-btn{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .2s,background .2s,transform .2s;
+  }
+  .share-btn:hover{border-color:var(--navy);background:var(--sky-soft);transform:translateY(-2px);}
+  .share-btn svg{width:15px;height:15px;color:var(--ink-soft);}
+
+  .article-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg);margin:24px 0 8px;background:var(--sky-soft);box-shadow:var(--shadow-md);}
+
+  /* ===== ARTICLE BODY ===== */
+  .article-content{font-size:16.5px;color:var(--ink-soft);}
+  .article-content h2{color:var(--ink);font-size:24px;margin:32px 0 14px;}
+  .article-content h3{color:var(--ink);font-size:20px;margin:26px 0 12px;}
+  .article-content p{margin-bottom:16px;}
+  .article-content ul,.article-content ol{padding-left:22px;margin-bottom:16px;}
+  .article-content li{margin-bottom:8px;}
+  .article-content strong{color:var(--ink);}
+  .article-content img{border-radius:14px;margin:20px 0;}
+  .article-content blockquote{border-left:3px solid var(--blue-vivid);padding-left:18px;color:var(--ink-mute);font-style:italic;margin:20px 0;}
+
+  /* Tag pills setelah konten */
+  .article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px;}
+  .article-tags a{
+    background:var(--sky-soft);color:var(--navy);font-size:12.5px;font-weight:700;
+    padding:6px 13px;border-radius:100px;transition:background .2s,color .2s;
+  }
+  .article-tags a:hover{background:var(--blue-vivid);color:#fff;}
+
+  /* ===== CTA BOX (varian dari .spotlight index.html) ===== */
+  .cta-box{
+    background:linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 100%);
+    color:#fff;border-radius:var(--radius-xl);padding:36px 32px;text-align:center;margin-top:44px;
+    position:relative;overflow:hidden;
+  }
+  .cta-box h3{color:#fff;font-size:22px;margin-bottom:10px;}
+  .cta-box p{color:#C8D3EE;font-size:15px;margin-bottom:20px;}
+
+  /* ===== ARTIKEL TERKAIT (di bawah konten, kolom kiri) ===== */
+  .related-section{margin-top:52px;}
+  .related-section h2{font-size:22px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+  .article-list{display:flex;flex-direction:column;}
+  .article-item{
+    display:flex;gap:18px;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+    transition:transform .2s ease;
+  }
+  .article-item:first-child{padding-top:0;}
+  .article-item:last-child{border-bottom:none;}
+  .article-item:hover{transform:translateX(3px);}
+  .article-item:hover .article-item-title{color:var(--blue-vivid);}
+  .article-item-thumb{
+    width:150px;height:110px;flex-shrink:0;
+    border-radius:var(--radius-md);object-fit:cover;background:var(--sky-soft);
+  }
+  .article-item-body{min-width:0;flex:1;display:flex;flex-direction:column;}
+  .article-item-title{font-size:17px;font-weight:600;line-height:1.32;margin-bottom:6px;color:var(--ink);transition:color .2s ease;}
+  .article-item-excerpt{
+    font-size:13.5px;color:var(--ink-soft);line-height:1.6;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .article-item-meta{margin-top:10px;font-size:12px;color:var(--ink-mute);}
+
+  /* ===== FEATURED SIDEBAR (sama seperti artikel.html) ===== */
+  .featured-sidebar{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);padding:26px 22px;position:sticky;top:100px;
+    margin-top:14px;
+  }
+  .featured-sidebar h3{font-size:17px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+  .featured-list{display:flex;flex-direction:column;gap:16px;}
+  .featured-item{display:flex;align-items:center;gap:12px;}
+  .featured-num{
+    flex-shrink:0;width:26px;height:26px;border-radius:8px;
+    background:var(--blue-vivid);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Clash Display',sans-serif;font-weight:700;font-size:12px;
+  }
+  .featured-title{
+    flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    transition:color .2s ease;
+  }
+  .featured-item:hover .featured-title{color:var(--blue-vivid);}
+  .featured-thumb{
+    flex-shrink:0;width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--sky-soft);
+  }
+
+  .state-msg{text-align:center;color:var(--ink-soft);font-size:15px;padding:80px 0;}
+
+  /* ===== FOOTER (sama persis dengan index.html) ===== */
+  footer{padding:64px 0 32px;}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:36px;}
+  .foot-brand p{color:var(--ink-soft);font-size:14.5px;margin-top:12px;max-width:300px;line-height:1.55;}
+  .foot-cols{display:flex;gap:64px;flex-wrap:wrap;}
+  .foot-col h4{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin-bottom:14px;font-family:'Satoshi',sans-serif;}
+  .foot-col ul{display:flex;flex-direction:column;gap:10px;}
+  .foot-col a{font-size:14.5px;color:var(--ink-soft);transition:color .2s;}
+  .foot-col a:hover{color:var(--ink);}
+  .foot-social{display:flex;gap:10px;margin-top:18px;}
+  .foot-social a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s;}
+  .foot-social a:hover{border-color:var(--navy);background:var(--sky-soft);}
+  .foot-social svg{width:16px;height:16px;}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--ink-mute);}
+
+  /* ===== WA FLOAT (sama persis dengan index.html) ===== */
+  .wa-float{
+    position:fixed;bottom:20px;right:20px;z-index:60;
+    width:54px;height:54px;border-radius:50%;
+    background:var(--blue-vivid);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px -6px rgba(46,91,255,.5);
+    transition:transform .3s ease, opacity .3s ease;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+  .wa-float.hide{transform:translateY(80px);opacity:0;pointer-events:none;}
+  .wa-float svg{width:25px;height:25px;color:#fff;}
+
+  @media (max-width:980px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .nav-right .btn-primary{display:none;}
+    .nav-links-cta{
+      display:flex;width:100%;justify-content:center;font-size:16px;
+      padding:16px 24px;margin-top:20px;letter-spacing:.01em;
+    }
+    .page-layout{grid-template-columns:1fr;}
+    .featured-sidebar{position:static;margin-top:0;}
+  }
+  @media (max-width:640px){
+    .nav{padding:12px 18px;}
+    .breadcrumb .current{max-width:200px;}
+    .article-hero{padding:10px 0 20px;}
+    .article-meta-row{flex-direction:column;align-items:flex-start;}
+    .cta-box{padding:28px 22px;}
+    .article-item{gap:12px;padding:16px 0;}
+    .article-item-thumb{width:100px;height:88px;}
+    .article-item-title{font-size:15px;}
+  }
+
+.brand{gap:0;letter-spacing:0}.brand-logo{display:block;width:178px;height:auto;max-height:44px;object-fit:contain;object-position:left center}
+header{background:rgba(255,255,255,.97);border-bottom:1px solid #e8e9f0;box-shadow:none}
+.links a{transition:color .18s ease}.links a:hover{color:#0006ff}
+.btn-blue{background:#0006ff;box-shadow:none;border-radius:3px}.btn-blue:hover{background:#1717db}
+.btn-light{border-radius:3px}
+footer{background:#101116;color:#f5f5f7;border-top:0;padding:54px 0 24px}
+footer .footer-brand p,footer .footer-links a{color:#a6a7b1}
+footer .footer-links strong{color:#fff}
+footer .footline{border-color:#30313a;color:#8f909b}
+footer .brand-logo{filter:none}
+@media(max-width:680px){.brand-logo{width:150px;max-height:38px}}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/artikel-theme.css"></head>
+<body>
+
+<header id="siteHeader">
+  <nav class="nav">
+    <a href="/beranda" class="logo">
+      <img src="assets/logo.png" alt="Lamaraja">
+    </a>
+    <div class="nav-links">
+      <a href="/tentang-kami">Tentang Kami</a>
+      <a href="/detail-paket">Detail Paket</a>
+      <a href="/paket-harga">Harga</a>
+      <a href="/artikel">Artikel</a>
+      <a href="/faq">FAQ</a>
+      <a href="#" class="btn btn-primary btn-sm wa-cta nav-links-cta" data-msg="Halo, saya mau tanya-tanya soal jasa pembuatan CV ATS.">Hubungi Kami</a>
+    </div>
+    <div class="nav-right">
+      <a href="#" class="btn btn-primary btn-sm wa-cta" data-msg="Halo, saya mau tanya-tanya soal jasa pembuatan CV ATS.">Hubungi Kami</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="mainContent">
+  <div class="wrap">
+    <p class="state-msg" id="stateMsg">Memuat artikel...</p>
+  </div>
+</main>
+
+<footer class="ft"><div class="wrap"><div class="fg"><div><img src="assets/logo.png" alt="Lamaraja"><p>Bantuan menyusun CV ATS, surat lamaran, LinkedIn, dan portofolio untuk kebutuhan melamar kerja.</p></div><div><h4>Layanan</h4><a href="index.html#layanan">CV ATS</a><a href="index.html#layanan">Surat lamaran</a><a href="index.html#layanan">LinkedIn</a><a href="index.html#layanan">Portofolio</a></div><div><h4>Informasi</h4><a href="index.html#harga">Harga</a><a href="index.html#proses">Cara kerja</a><a href="artikel.html">Artikel</a><a href="index.html#faq">FAQ</a></div><div><h4>Hubungi Kami</h4><a href="mailto:halo@lamaraja.id">halo@lamaraja.id</a><a href="https://instagram.com/lamaraja">Instagram</a></div></div><div class="fb">Copyright © 2026 Lamaraja. Developed by <a href="https://kancah.com/" target="_blank" rel="noopener">Kancah</a></div></div></footer>
+
+<a href="#" class="wa-float wa-cta" id="waFloat" data-msg="Halo, saya mau tanya-tanya soal jasa pembuatan CV ATS." aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+</a>
+
+<script>
+  // ====== SUPABASE ======
+  const SUPABASE_URL = "https://vvpxvfltzcujxgglguou.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_-pk7cQ4qdpXtCXT_ypqKzA_WKIkPEBd";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // ====== nomor WhatsApp ======
+  const WA_NUMBER = "6281333024838";
+
+  function bindWaCta(){
+    document.querySelectorAll('.wa-cta').forEach(el=>{
+      const msg = el.getAttribute('data-msg') || 'Halo, saya mau tanya soal jasa CV ATS.';
+      el.setAttribute('href', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
+    });
+  }
+  bindWaCta();
+
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', ()=>{
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }, {passive:true});
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.querySelector('.nav-links');
+  function openMobileNav(){
+    navLinks.classList.add('open');
+    navLinks.style.cssText = 'display:flex;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px;border-bottom:1px solid var(--line);gap:18px;box-shadow:0 14px 30px -18px rgba(10,26,61,.18);';
+  }
+  function closeMobileNav(){
+    navLinks.classList.remove('open');
+    navLinks.style.cssText = '';
+  }
+  navToggle.addEventListener('click', ()=>{
+    if(navLinks.classList.contains('open')) closeMobileNav();
+    else openMobileNav();
+  });
+
+  const waFloat = document.getElementById('waFloat');
+  let lastScroll = 0;
+  window.addEventListener('scroll', ()=>{
+    const cur = window.scrollY;
+    if(cur > lastScroll && cur > 240){ waFloat.classList.add('hide'); }
+    else { waFloat.classList.remove('hide'); }
+    lastScroll = cur;
+  }, {passive:true});
+
+  // ====== ARTIKEL ======
+  const mainContent = document.getElementById('mainContent');
+  const FALLBACK_COVER = 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&h=380&q=80&auto=format&fit=crop';
+  const FEATURED_COUNT = 6;
+  const RELATED_COUNT = 5;
+
+  function formatDate(iso){
+    const d = new Date(iso);
+    return d.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+  }
+
+  function esc(str){
+    const d = document.createElement('div');
+    d.textContent = str === null || str === undefined ? '' : String(str);
+    return d.innerHTML;
+  }
+
+  function getSlug(){
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('slug')) return params.get('slug');
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    return parts[parts.length - 1] || null;
+  }
+
+  // Kartu horizontal artikel terkait (dipakai juga di artikel.html)
+  function articleItemTemplate(a){
+    const cover = a.cover_image_url || FALLBACK_COVER;
+    return `
+      <a class="article-item" href="/${encodeURIComponent(a.slug)}">
+        <img class="article-item-thumb" src="${esc(cover)}" alt="${esc(a.title)}" loading="lazy">
+        <div class="article-item-body">
+          <h3 class="article-item-title">${esc(a.title)}</h3>
+          <p class="article-item-excerpt">${esc(a.excerpt || '')}</p>
+          <div class="article-item-meta">${formatDate(a.created_at)}</div>
+        </div>
+      </a>`;
+  }
+
+  // Item bernomor di sidebar kanan (featured post)
+  function featuredItemTemplate(a, index){
+    const cover = a.cover_image_url || FALLBACK_COVER;
+    return `
+      <a class="featured-item" href="/${encodeURIComponent(a.slug)}">
+        <span class="featured-num">#${index + 1}</span>
+        <span class="featured-title">${esc(a.title)}</span>
+        <img class="featured-thumb" src="${esc(cover)}" alt="${esc(a.title)}" loading="lazy">
+      </a>`;
+  }
+
+  function shareRowHtml(title){
+    const url = encodeURIComponent(window.location.href);
+    const text = encodeURIComponent(title);
+    return `
+      <div class="share-row">
+        <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" rel="noopener" aria-label="Bagikan ke Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg>
+        </a>
+        <a class="share-btn" href="https://twitter.com/intent/tweet?url=${url}&text=${text}" target="_blank" rel="noopener" aria-label="Bagikan ke X">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.7L4.5 22H1.4l8.1-9.3L1 2h7.1l4.9 6.1L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg>
+        </a>
+        <a class="share-btn" href="https://wa.me/?text=${text}%20${url}" target="_blank" rel="noopener" aria-label="Bagikan ke WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </a>
+        <a class="share-btn" href="mailto:?subject=${text}&body=${url}" aria-label="Bagikan lewat Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="share-btn" href="https://t.me/share/url?url=${url}&text=${text}" target="_blank" rel="noopener" aria-label="Bagikan ke Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 4.1L2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.9.9.9.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14c.3-1.2-.4-1.7-1.3-1.3zM8.4 13.9l9.3-5.9c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2-1.4-4.3z"/></svg>
+        </a>
+      </div>`;
+  }
+
+  function renderArticle(a){
+    document.getElementById('pageTitle').textContent = `${a.title} | Lamaraja`;
+    document.getElementById('pageDesc').setAttribute('content', a.excerpt || a.title);
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `https://lamaraja.id/${a.slug}`;
+
+    const coverHtml = a.cover_image_url
+      ? `<img class="article-cover" src="${esc(a.cover_image_url)}" alt="${esc(a.title)}">`
+      : '';
+
+    const bodyHtml = window.marked.parse(a.content || '');
+    const category = a.category || 'Tips Karier';
+
+    const tags = (a.meta_keywords || '')
+      .split(',')
+      .map(t => t.trim())
+      .filter(Boolean);
+    const tagsHtml = tags.length
+      ? `<div class="article-tags">${tags.map(t => {
+          const label = t.startsWith('#') ? t : '#' + t;
+          const query = t.replace(/^#/, '');
+          return `<a href="/artikel?tag=${encodeURIComponent(query)}">${esc(label)}</a>`;
+        }).join('')}</div>`
+      : '';
+
+    mainContent.innerHTML = `
+      <div class="wrap">
+        <nav class="breadcrumb">
+          <a href="/#beranda">Home</a>
+          <span class="sep">›</span>
+          <a href="/artikel">Artikel</a>
+          <span class="sep">›</span>
+          <span class="current">${esc(a.title)}</span>
+        </nav>
+
+        <div class="page-layout">
+          <div>
+            <section class="article-hero">
+              <span class="article-cat">${esc(category)}</span>
+              <h1>${esc(a.title)}</h1>
+              <div class="article-meta-row">
+                <div class="article-meta-left">
+                  <span>${esc(a.author || 'Tim Lamaraja')}</span>
+                  <span>${formatDate(a.created_at)}</span>
+                  <span>${a.read_minutes || 4} menit baca</span>
+                </div>
+                ${shareRowHtml(a.title)}
+              </div>
+              ${coverHtml}
+            </section>
+
+            <section class="article-content">
+              ${bodyHtml}
+              ${tagsHtml}
+            </section>
+
+            <section class="related-section" id="relatedSection" style="display:none;">
+              <h2>Artikel Terkait</h2>
+              <div class="article-list" id="relatedList"></div>
+            </section>
+
+            <div class="cta-box">
+              <h3>Siap bikin CV ATS kamu sendiri?</h3>
+              <p>Proses cepat 1x24 jam, format Word &amp; PDF, harga mulai Rp30.000.</p>
+              <a href="/#paket-harga" class="btn btn-primary">Lihat Paket Harga</a>
+            </div>
+          </div>
+
+          <aside class="featured-sidebar" id="featuredSidebar" style="display:none;">
+            <h3>Featured Post</h3>
+            <div class="featured-list" id="featuredList"></div>
+          </aside>
+        </div>
+      </div>`;
+
+    bindWaCta();
+    loadFeatured();
+    loadRelated(a);
+  }
+
+  async function loadFeatured(){
+    const { data, error } = await supabaseClient
+      .from('articles')
+      .select('slug, title, cover_image_url, created_at')
+      .eq('published', true)
+      .order('created_at', { ascending:false })
+      .limit(FEATURED_COUNT);
+
+    if(error || !data || data.length === 0) return;
+
+    const featuredSidebar = document.getElementById('featuredSidebar');
+    const featuredList = document.getElementById('featuredList');
+    if(!featuredSidebar || !featuredList) return;
+
+    featuredList.innerHTML = data.map(featuredItemTemplate).join('');
+    featuredSidebar.style.display = 'block';
+  }
+
+  async function loadRelated(current){
+    let query = supabaseClient
+      .from('articles')
+      .select('slug, title, excerpt, cover_image_url, category, created_at')
+      .eq('published', true)
+      .neq('slug', current.slug)
+      .order('created_at', { ascending:false })
+      .limit(RELATED_COUNT);
+
+    if(current.category){
+      query = query.eq('category', current.category);
+    }
+
+    let { data, error } = await query;
+
+    // Kalau artikel dengan kategori yang sama gak cukup, lengkapi dengan artikel terbaru lainnya
+    if(!error && (!data || data.length < RELATED_COUNT)){
+      const { data: fallbackData } = await supabaseClient
+        .from('articles')
+        .select('slug, title, excerpt, cover_image_url, category, created_at')
+        .eq('published', true)
+        .neq('slug', current.slug)
+        .order('created_at', { ascending:false })
+        .limit(RELATED_COUNT);
+      const existingSlugs = new Set((data || []).map(x => x.slug));
+      const merged = [...(data || [])];
+      (fallbackData || []).forEach(item=>{
+        if(merged.length < RELATED_COUNT && !existingSlugs.has(item.slug)){
+          merged.push(item);
+          existingSlugs.add(item.slug);
+        }
+      });
+      data = merged;
+    }
+
+    if(error || !data || data.length === 0) return;
+
+    const relatedSection = document.getElementById('relatedSection');
+    const relatedList = document.getElementById('relatedList');
+    if(!relatedSection || !relatedList) return;
+
+    relatedList.innerHTML = data.map(articleItemTemplate).join('');
+    relatedSection.style.display = 'block';
+  }
+
+  async function loadArticle(){
+    const slug = getSlug();
+    const stateMsg = document.getElementById('stateMsg');
+    if(!slug){
+      stateMsg.textContent = 'Artikel tidak ditemukan.';
+      return;
+    }
+    const { data, error } = await supabaseClient
+      .from('articles')
+      .select('*')
+      .eq('slug', slug)
+      .eq('published', true)
+      .single();
+
+    if(error || !data){
+      stateMsg.textContent = 'Artikel tidak ditemukan atau belum dipublikasikan.';
+      return;
+    }
+    renderArticle(data);
+  }
+
+  loadArticle();
+</script>
+
+</body>
+</html>
