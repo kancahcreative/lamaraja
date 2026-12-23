@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Sitemap: https://lamaraja.id/sitemap.xml
+Sitemap: https://lamaraja.kancah.com/sitemap.xml
