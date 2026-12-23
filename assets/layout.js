@@ -1,0 +1,11 @@
+(function () {
+  var HTML = { 'site-header': "<header><div class=\"wrap nav\"><a href=\"/\"><img class=\"logo-img\" src=\"assets/logo.png\" alt=\"Lamaraja\"></a><nav class=\"links\" onclick=\"this.classList.remove('open')\"><a href=\"/tentang-kami\">Tentang</a><a href=\"/cara-kerja\">Cara kerja</a><a href=\"/layanan\">Layanan</a><a href=\"/paket-harga\">Harga</a><a href=\"/contoh\">Contoh</a><a href=\"/artikel\">Artikel</a><a href=\"/faq\">FAQ</a></nav><a class=\"btn\" href=\"/paket-harga\">Pilih paket</a><button class=\"menu\" aria-label=\"Buka menu\" onclick=\"this.parentNode.querySelector('.links').classList.toggle('open')\">\u2630</button></div></header>", 'site-footer': "<footer class=\"ft\"><div class=\"wrap\"><div class=\"fg\"><div><img src=\"assets/logo.png\" alt=\"Lamaraja\"><p>Bantuan menyusun CV ATS, surat lamaran, LinkedIn, dan portofolio untuk kebutuhan melamar kerja.</p></div><div><h4>Layanan</h4><a href=\"/cara-kerja\">Cara kerja</a><a href=\"/layanan\">CV ATS</a><a href=\"/layanan\">Surat lamaran</a><a href=\"/layanan\">LinkedIn</a><a href=\"/layanan\">Portofolio</a></div><div><h4>Informasi</h4><a href=\"/paket-harga\">Harga</a><a href=\"/artikel\">Artikel</a><a href=\"/cara-buat-cv-ats\">Cara buat CV ATS</a><a href=\"/faq\">FAQ</a></div><div><h4>Hubungi Kami</h4><a href=\"https://wa.me/6289524687866?text=Hai%20admin%2C%20saya%20ingin%20konsultasi%20soal%20jasa%20pembuatan%20CV%20ATS.%20Boleh%20dibantu%20pilih%20paketnya%3F\" target=\"_blank\" rel=\"noopener\">WhatsApp 0895-2468-7866</a><a href=\"mailto:halo@lamaraja.id\">halo@lamaraja.id</a><a href=\"https://instagram.com/lamaraja\">Instagram</a></div></div><div class=\"fb\">Copyright \u00a9 2026 Lamaraja. Developed by <a href=\"https://kancah.com/\" target=\"_blank\" rel=\"noopener\">Kancah</a></div></div></footer>" };
+  var HOST = ":host{display:contents;--blue:#0b2cf0;--deep:#0619a8;--pale:#f5f5f6;--ink:#191b20;--muted:#5f6775;--line:#e5e8ed;margin:0;background:#fff;color:var(--ink);font:16px/1.65 \"DM Sans\",sans-serif}";
+  Object.keys(HTML).forEach(function (tag) {
+    customElements.define(tag, class extends HTMLElement {
+      connectedCallback() {
+        this.attachShadow({ mode: 'open' }).innerHTML = '<link rel="stylesheet" href="assets/site.css?v=17"><style>' + HOST + '</style>' + HTML[tag];
+      }
+    });
+  });
+})();
